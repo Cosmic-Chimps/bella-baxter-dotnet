@@ -56,7 +56,7 @@ var baxter = builder.AddBaxter(
     baxterUrl: "https://baxter.example.com");
 
 builder
-    .AddProject<Projects.BellaBaxterSampleApi>("api")
+    .AddDotnetProject("api", "../BellaBaxterSampleApi/BellaBaxterSampleApi.csproj")
     .WithReference(baxter)
     .WaitFor(baxter);
 ```
@@ -85,10 +85,10 @@ var baxterProd    = builder.AddBaxter("baxter-prod",    baxterUrl: "https://baxt
 var baxterStaging = builder.AddBaxter("baxter-staging", baxterUrl: "https://baxter.example.com",
                                       apiKeyParameterName: "bella-api-key-staging");
 
-builder.AddProject<Projects.ApiProd>("api-prod")
+builder.AddDotnetProject("api-prod", "../ApiProd/ApiProd.csproj")
     .WithReference(baxterProd);
 
-builder.AddProject<Projects.ApiStaging>("api-staging")
+builder.AddDotnetProject("api-staging", "../ApiStaging/ApiStaging.csproj")
     .WithReference(baxterStaging);
 ```
 
@@ -103,9 +103,9 @@ dotnet user-secrets set "Parameters:bella-api-key-staging" "bax-..."
 ```csharp
 var baxter = builder.AddBaxter("baxter", baxterUrl: "https://baxter.example.com");
 
-builder.AddProject<Projects.OrdersApi>("orders").WithReference(baxter);
-builder.AddProject<Projects.PaymentsApi>("payments").WithReference(baxter);
-builder.AddProject<Projects.NotificationsWorker>("notifications").WithReference(baxter);
+builder.AddDotnetProject("orders", "../OrdersApi/OrdersApi.csproj").WithReference(baxter);
+builder.AddDotnetProject("payments", "../PaymentsApi/PaymentsApi.csproj").WithReference(baxter);
+builder.AddDotnetProject("notifications", "../NotificationsWorker/NotificationsWorker.csproj").WithReference(baxter);
 ```
 
 ---

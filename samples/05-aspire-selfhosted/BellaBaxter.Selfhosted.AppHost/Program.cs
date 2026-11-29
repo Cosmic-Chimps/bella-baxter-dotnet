@@ -32,7 +32,7 @@ var bella = builder.AddBellaBaxter("bella");
 //     redis: redis);
 //
 // Your app can then also reference the same Postgres / Redis:
-// builder.AddProject<Projects.MyOtherApi>("other-api")
+// builder.AddDotnetProject("other-api", "../MyOtherApi/MyOtherApi.csproj")
 //     .WithReference(postgres)
 //     .WithReference(redis);
 
@@ -48,7 +48,7 @@ var bella = builder.AddBellaBaxter("bella");
 //   dotnet user-secrets set "Parameters:bella-api-key" "bax-..."
 
 builder
-    .AddProject<Projects.BellaBaxter_Selfhosted_Api>("api")
+    .AddDotnetProject("api", "../BellaBaxter.Selfhosted.Api/BellaBaxter.Selfhosted.Api.csproj")
     .WithBellaSecrets(bella);
 
 builder.Build().Run();

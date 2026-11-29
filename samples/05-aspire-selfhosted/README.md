@@ -52,7 +52,7 @@ var bella = builder.AddBellaBaxter("bella",
     redis: redis);
 
 // Your app also uses the same postgres
-builder.AddProject<Projects.MyApi>("api")
+builder.AddDotnetProject("api", "../MyApi/MyApi.csproj")
     .WithBellaSecrets(bella)
     .WithReference(postgres);
 ```
@@ -128,7 +128,7 @@ All Bella Baxter components appear in the Aspire dashboard:
 // Minimal — Bella owns everything:
 var bella = builder.AddBellaBaxter("bella");
 
-builder.AddProject<Projects.MyApi>("api")
+builder.AddDotnetProject("api", "../MyApi/MyApi.csproj")
        .WithBellaSecrets(bella);
 ```
 
@@ -141,7 +141,7 @@ var bella = builder.AddBellaBaxter("bella",
     postgres: postgres,
     redis: redis);
 
-builder.AddProject<Projects.MyApi>("api")
+builder.AddDotnetProject("api", "../MyApi/MyApi.csproj")
        .WithBellaSecrets(bella)
        .WithReference(postgres);  // your app also uses postgres directly
 ```

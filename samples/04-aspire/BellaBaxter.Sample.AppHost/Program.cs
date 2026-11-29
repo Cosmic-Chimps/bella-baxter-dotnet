@@ -24,7 +24,7 @@ var baxter = builder.AddBaxter(name: "baxter", baxterUrl: "https://baxter.exampl
 // ──────────────────────────────────────────────────────────────────────────
 
 var api = builder
-    .AddProject<Projects.BellaBaxter_Sample_Api>("api")
+    .AddDotnetProject("api", "../BellaBaxter.Sample.Api/BellaBaxter.Sample.Api.csproj")
     .WithReference(baxter)
     .WaitFor(baxter);
 

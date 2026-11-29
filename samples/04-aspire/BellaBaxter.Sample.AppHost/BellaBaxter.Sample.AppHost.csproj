@@ -1,4 +1,4 @@
-<Project Sdk="Aspire.AppHost.Sdk/13.6.5">
+<Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
     <OutputType>Exe</OutputType>
     <TargetFramework>net10.0</TargetFramework>
@@ -11,8 +11,9 @@
     <PackageReference Include="BellaBaxter.Aspire.Configuration" Version="0.1.1-preview.111" />
   </ItemGroup>
   <ItemGroup>
-    <ProjectReference Include="..\BellaBaxter.Sample.Api\BellaBaxter.Sample.Api.csproj">
-      <IsAspireProjectResource>true</IsAspireProjectResource>
-    </ProjectReference>
+    <!-- Aspire 17 project shape: the AppHost package and the .NET project support; the API is added BY PATH in Program.cs
+         (AddDotnetProject), so there is no ProjectReference to it. -->
+    <PackageReference Include="Aspire.Hosting.AppHost" Version="17.0.0" />
+    <PackageReference Include="Aspire.Hosting.Dotnet" Version="17.0.0" />
   </ItemGroup>
 </Project>
