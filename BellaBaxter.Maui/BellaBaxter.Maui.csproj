@@ -20,10 +20,12 @@
     <PackageTags>secrets;maui;ios;android;bella;bella-baxter;secure-storage</PackageTags>
     <RepositoryUrl>https://github.com/cosmic-chimps/bella-baxter-dotnet</RepositoryUrl>
     <PackageReadmeFile>README.md</PackageReadmeFile>
+    <PackageIcon>icon.png</PackageIcon>
   </PropertyGroup>
 
   <ItemGroup>
     <None Include="README.md" Pack="true" PackagePath="" />
+    <None Include="..\icon.png" Pack="true" PackagePath="\" Visible="false" />
   </ItemGroup>
 
   <!-- Dev (monorepo): use project reference when AspNet.Configuration source is on disk -->
