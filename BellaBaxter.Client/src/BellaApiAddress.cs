@@ -17,7 +17,7 @@ using System.Net;
 // including `*.localhost` (RFC 6761 reserves it, but not every resolver honours that), is refused.
 //
 // WHY LOOPBACK IS ALLOWED HERE, AND WHY THIS IS NOT THE API's `OidcIssuerAddress` RULE. Do not "unify"
-// them. Spec 030 refused a loopback exception for the Kubernetes OIDC issuer, for reasons that do not
+// them. Spec 118 refused a loopback exception for the Kubernetes OIDC issuer, for reasons that do not
 // transfer:
 //   • That address is fetched by the SERVER. "Loopback" there is the API host itself, reachable by any
 //     process on it, and the address is a trust anchor for EVERY workload in the environment — the last
